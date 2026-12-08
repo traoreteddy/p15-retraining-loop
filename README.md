@@ -70,7 +70,10 @@ Les lots mensuels (3 500 dossiers) viennent de la partie test du P6, jamais vue 
   période récente mais dégrade de 7,4 % la population historique : c'est un arbitrage métier,
   remonté par l'escalade au lieu d'être tranché par la machine.
 
-Les détails de chaque cycle sont dans `reports/cycles/`, les graphiques dans `reports/figures/`.
+Les détails de chaque cycle sont dans `reports/cycles/`.
+
+![Coût réalisé](reports/figures/cout_metier_par_mois.png)
+![Candidats](reports/figures/candidats_vs_champion.png)
 
 ## Tests
 
