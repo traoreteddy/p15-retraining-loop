@@ -1,0 +1,47 @@
+stages:
+  prepare:
+    cmd: uv run retrain-loop prepare
+    deps:
+      - data/raw/data_final.parquet
+      - models/champion_v1/model_meta.json
+      - src/retrain_loop/data.py
+      - src/retrain_loop/features.py
+    params:
+      - seed
+      - split
+      - simulation
+    outs:
+      - data/processed
+      - data/production
+
+  loop:
+    cmd: uv run retrain-loop run
+    deps:
+      - data/processed
+      - data/production
+      - models/champion_v1
+      - src/retrain_loop
+    params:
+      - triggers
+      - promotion
+      - model
+      - registry
+    outs:
+      - models/serving
+      - reports/cycles:
+          cache: false
+      - reports/figures:
+          cache: false
+    metrics:
+      - reports/summary.json:
+          cache: false
+    plots:
+      - reports/history.csv:
+          cache: false
+
+plots:
+  - reports/history.csv:
+      x: month
+      y:
+        - recent_cost_static_v1
+        - recent_cost_loop_champion

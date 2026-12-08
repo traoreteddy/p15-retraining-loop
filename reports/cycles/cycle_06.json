@@ -1,0 +1,148 @@
+{
+  "month": 6,
+  "champion_version_before": "1",
+  "drift": {
+    "n_columns": 38,
+    "n_drifted": 4,
+    "share_drifted": 0.1053,
+    "dataset_drift": false,
+    "key_features_drifted": [
+      "EXT_SOURCE_NB_NAN"
+    ],
+    "top": [
+      {
+        "column": "EXT_SOURCE_3",
+        "psi": 0.7571
+      },
+      {
+        "column": "AMT_GOODS_PRICE",
+        "psi": 0.4913
+      },
+      {
+        "column": "EXT_SOURCE_NB_NAN",
+        "psi": 0.3709
+      },
+      {
+        "column": "EXT_SOURCE_STD",
+        "psi": 0.3089
+      },
+      {
+        "column": "AGE_ANNEES",
+        "psi": 0.0668
+      }
+    ]
+  },
+  "realized_champion": {
+    "auc": 0.6439517282890778,
+    "cost": 0.8528571428571429,
+    "refusal_rate": 0.3374285714285714,
+    "recall_default": 0.5268065268065268,
+    "refusal_young": 0.49142857142857144,
+    "refusal_others": 0.28609523809523807,
+    "fairness_gap": 0.20533333333333337
+  },
+  "reference_cost": 0.5035608598094371,
+  "decision": {
+    "retrain": true,
+    "reasons": [
+      "dérive de variables clés : EXT_SOURCE_NB_NAN",
+      "coût métier réalisé 0.853 > seuil 0.554"
+    ]
+  },
+  "retraining": {
+    "train_rows": 260708,
+    "val_cost": 0.5436544221976982,
+    "champion_scores": {
+      "holdout": {
+        "auc": 0.7768734492149768,
+        "cost": 0.5035608598094371,
+        "refusal_rate": 0.3188514194660336,
+        "recall_default": 0.7010475423045931,
+        "refusal_young": 0.5067552602436324,
+        "refusal_others": 0.2865147126086294,
+        "fairness_gap": 0.220240547635003
+      },
+      "recent": {
+        "auc": 0.7311827631079103,
+        "cost": 0.6822222222222222,
+        "refusal_rate": 0.33015873015873015,
+        "recall_default": 0.6242937853107344,
+        "refusal_young": 0.5065616797900262,
+        "refusal_others": 0.27386934673366836,
+        "fairness_gap": 0.23269233305635784
+      }
+    },
+    "candidates": {
+      "retrained": {
+        "version": "8",
+        "threshold": 0.49,
+        "scores": {
+          "holdout": {
+            "auc": 0.7738794918588766,
+            "cost": 0.5094143279893337,
+            "refusal_rate": 0.3035998829306364,
+            "recall_default": 0.6772763900080581,
+            "refusal_young": 0.4857142857142857,
+            "refusal_others": 0.27225949077603295,
+            "fairness_gap": 0.21345479493825276
+          },
+          "recent": {
+            "auc": 0.7365607041536335,
+            "cost": 0.6761904761904762,
+            "refusal_rate": 0.3450793650793651,
+            "recall_default": 0.6412429378531074,
+            "refusal_young": 0.5039370078740157,
+            "refusal_others": 0.2943886097152429,
+            "fairness_gap": 0.20954839815877285
+          }
+        },
+        "checks": [
+          "KO  gain de coût sur la période récente +0.9%",
+          "OK  évolution du coût sur le jeu figé +1.2% (tolérance 5%)",
+          "OK  variation d'AUC sur le jeu figé -0.0030",
+          "OK  écart de refus jeunes / autres 0.220 -> 0.213"
+        ],
+        "eligible": false
+      },
+      "recalibrated": {
+        "version": "9",
+        "threshold": 0.37,
+        "scores": {
+          "holdout": {
+            "auc": 0.7768734492149768,
+            "cost": 0.5406003056811161,
+            "refusal_rate": 0.4682124158563949,
+            "recall_default": 0.8275584206285254,
+            "refusal_young": 0.6715393133997786,
+            "refusal_others": 0.4332215276719012,
+            "fairness_gap": 0.23831778572787737
+          },
+          "recent": {
+            "auc": 0.7311827631079103,
+            "cost": 0.6546031746031746,
+            "refusal_rate": 0.48063492063492064,
+            "recall_default": 0.768361581920904,
+            "refusal_young": 0.6561679790026247,
+            "refusal_others": 0.42462311557788945,
+            "fairness_gap": 0.23154486342473524
+          }
+        },
+        "checks": [
+          "OK  gain de coût sur la période récente +4.0%",
+          "KO  évolution du coût sur le jeu figé +7.4% (tolérance 5%)",
+          "OK  variation d'AUC sur le jeu figé -0.0000",
+          "OK  écart de refus jeunes / autres 0.220 -> 0.238"
+        ],
+        "eligible": false
+      }
+    },
+    "selected": null,
+    "promoted": false
+  },
+  "escalation": "coût réalisé au-dessus du seuil et aucun candidat éligible : revue humaine requise",
+  "champion_version_after": "1",
+  "recent_cost": {
+    "static_v1": 0.6822222222222222,
+    "loop_champion": 0.6822222222222222
+  }
+}

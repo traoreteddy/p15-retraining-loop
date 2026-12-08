@@ -1,0 +1,10 @@
+{
+  "cycles": 6,
+  "retrainings": 4,
+  "promotions": 0,
+  "final_champion_version": "1",
+  "mean_recent_cost_static_v1": 0.5483,
+  "mean_recent_cost_loop": 0.5483,
+  "max_realized_cost": 0.8529,
+  "reference_cost": 0.5036
+}

@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+mlflow.db
+mlartifacts/
+mlruns/
+run.log
+.env
+reports/state.json
+.DS_Store

@@ -1,0 +1,32 @@
+name: Boucle de réentraînement
+
+on:
+  schedule:
+    - cron: "17 3 1 * *"
+  workflow_dispatch:
+
+jobs:
+  retrain:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --python 3.13
+      - name: Récupération des données versionnées
+        run: uv run dvc pull
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.DVC_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.DVC_SECRET_ACCESS_KEY }}
+      - name: Exécution du pipeline
+        run: uv run dvc repro
+      - name: Escalade si le coût réalisé dérive sans candidat éligible
+        run: |
+          if grep -l '"escalation"' reports/cycles/*.json; then
+            echo "::warning::Revue humaine requise : voir reports/cycles"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rapport-reentrainement
+          path: |
+            reports/
+            models/serving/

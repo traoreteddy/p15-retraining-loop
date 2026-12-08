@@ -1,0 +1,52 @@
+{
+  "month": 1,
+  "champion_version_before": "1",
+  "drift": {
+    "n_columns": 38,
+    "n_drifted": 0,
+    "share_drifted": 0.0,
+    "dataset_drift": false,
+    "key_features_drifted": [],
+    "top": [
+      {
+        "column": "CREDIT_GOODS_RATIO",
+        "psi": 0.0103
+      },
+      {
+        "column": "AMT_GOODS_PRICE",
+        "psi": 0.0084
+      },
+      {
+        "column": "PREV_AMT_CREDIT_MAX",
+        "psi": 0.0055
+      },
+      {
+        "column": "BUREAU_DAYS_CREDIT_MIN",
+        "psi": 0.0054
+      },
+      {
+        "column": "EXT_SOURCE_MIN",
+        "psi": 0.0052
+      }
+    ]
+  },
+  "realized_champion": {
+    "auc": 0.7898948936249671,
+    "cost": 0.49942857142857144,
+    "refusal_rate": 0.31314285714285717,
+    "recall_default": 0.6996466431095406,
+    "refusal_young": 0.482,
+    "refusal_others": 0.285,
+    "fairness_gap": 0.197
+  },
+  "reference_cost": 0.5035608598094371,
+  "decision": {
+    "retrain": false,
+    "reasons": []
+  },
+  "champion_version_after": "1",
+  "recent_cost": {
+    "static_v1": 0.49047619047619045,
+    "loop_champion": 0.49047619047619045
+  }
+}
