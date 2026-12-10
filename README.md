@@ -1,6 +1,6 @@
-# P14 — Boucle de réentraînement automatique du scoring crédit
+# P15 — Boucle de réentraînement automatique du scoring crédit
 
-[![CI](https://github.com/traoreteddy/p14-retraining-loop/actions/workflows/ci.yml/badge.svg)](https://github.com/traoreteddy/p14-retraining-loop/actions/workflows/ci.yml)
+[![CI](https://github.com/traoreteddy/p15-retraining-loop/actions/workflows/ci.yml/badge.svg)](https://github.com/traoreteddy/p15-retraining-loop/actions/workflows/ci.yml)
 
 Projet personnel technique du parcours AI Engineer (OpenClassrooms). Il prolonge le
 modèle de scoring de **Prêt à Dépenser** construit au P6 et déployé au P8 : le P8 détectait

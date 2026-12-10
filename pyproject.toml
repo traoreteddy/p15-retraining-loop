@@ -1,7 +1,7 @@
 [project]
 name = "retrain-loop"
 version = "1.0.0"
-description = "Boucle de réentraînement automatique du modèle de scoring crédit Prêt à Dépenser (OpenClassrooms P14)"
+description = "Boucle de réentraînement automatique du modèle de scoring crédit Prêt à Dépenser (OpenClassrooms P15)"
 readme = "README.md"
 requires-python = ">=3.13,<3.14"
 authors = [{ name = "Teddy Traoré" }]
