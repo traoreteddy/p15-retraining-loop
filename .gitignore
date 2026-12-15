@@ -11,3 +11,8 @@ run.log
 .env
 reports/state.json
 .DS_Store
+~$*
+docs/
+livrables/
+.idea/
+.vscode/

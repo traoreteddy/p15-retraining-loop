@@ -83,8 +83,8 @@ stages:
       nfiles: 2
     - path: src/retrain_loop
       hash: md5
-      md5: 1666da6a9b49dded34b733d0b896d5b5.dir
-      size: 107212
+      md5: 18cc9ab4d1cd8d090c17e736595a6302.dir
+      size: 107277
       nfiles: 26
     params:
       params.yaml:
@@ -124,13 +124,13 @@ stages:
       nfiles: 2
     - path: reports/cycles
       hash: md5
-      md5: 1a5bce13d997c77bd8fdc7ecf159bd02.dir
-      size: 19826
+      md5: 535176005cfbe5a6e5dbdc0a8788f469.dir
+      size: 19824
       nfiles: 6
     - path: reports/figures
       hash: md5
-      md5: 5e71b91667b1bc091c7435d9291a37fa.dir
-      size: 143481
+      md5: e6b690a18dbee46c0a450c1d44cf684c.dir
+      size: 126929
       nfiles: 3
     - path: reports/history.csv
       hash: md5
